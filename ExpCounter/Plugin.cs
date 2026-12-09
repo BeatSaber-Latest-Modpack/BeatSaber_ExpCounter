@@ -1,7 +1,4 @@
-﻿using ExpCounter.Configuration;
-using IPA;
-using IPA.Config;
-using IPA.Config.Stores;
+﻿using IPA;
 using SiraUtil.Zenject;
 using IPALogger = IPA.Logging.Logger;
 
@@ -13,11 +10,10 @@ namespace ExpCounter
         internal static Plugin Instance { get; private set; }
 
         [Init]
-        public Plugin(IPALogger logger, Config conf, Zenjector zenject)
+        public Plugin(IPALogger logger, Zenjector zenject)
         {
             zenject.UseLogger(logger);
             zenject.UseMetadataBinder<Plugin>();
-            PluginConfig.Instance = conf.Generated<PluginConfig>();
         }
     }
 }
